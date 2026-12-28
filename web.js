@@ -127,7 +127,7 @@ let KF=[],POS={},esc='inicio',uni=60;
 // Mide el espacio que dejan los textos y encuadra la isla ahí, para que nunca queden encima uno del otro.
 function encuadre(){const s=POS[esc]?.e;if(!s||!['inicio','jugada','dados','musica','descarga'].includes(esc))return;const c=chico(),P=s.firstElementChild,W=innerWidth,H=P.offsetHeight,m=c?16:28,caja=q=>{const e=P.querySelector(q);if(!e||e.hidden)return null;let x=0,y=0,n=e;while(n&&n!=P){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{l:x,t:y,r:x+e.offsetWidth,b:y+e.offsetHeight}};let L=m,T=68+m,D=W-m,B=H-m,al=4.75;const x=caja('.txt');
  if(esc=='descarga'){T=caja('.arr').b+14;B=caja('.aba').t-14;al=3.9}
- else if(esc=='musica'){if(!c)return;T=x.b+20;B=caja('.instr').t-16;al=4.6}
+ else if(esc=='musica'){if(!c)return;T=x.b+16;B=caja('.instr').t-14;al=3.9}
  else if(c){T=(esc=='inicio'?caja('#inicio .p')?.b??caja('.p').b:x.b)+(esc=='jugada'?34:14);const a=esc=='inicio'?caja('.abajo'):esc=='dados'?caja('.pie'):caja('#res');B=a?a.t-(esc=='jugada'?20:12):H-m-10;if(esc=='inicio')al=3.7}
  else{L=x.r+m+(esc=='jugada'?22:0);T=68+(esc=='jugada'?44:24);if(esc=='inicio')al=3.7}
  const u=Math.max(9,Math.min((D-L)/2/5.45,(B-T)/2/al)),V=I.alto||H;uni=u;return{r:V/2/(.364*u),dx:((L+D)/2)/W-.5,dy:((T+B)/2)/V-.5}}

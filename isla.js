@@ -100,7 +100,7 @@ export async function crear(canvas,{calma=false,movil=false}={}){
   casaEn(p){G.casa.o.position.x=p.x;G.casa.o.position.z=p.z},
   numero(n){hexs.forEach(h=>{if(h.n===n)h.salto=ahora})},
   pantalla(p){const q=p.clone().project(K);return[(q.x+1)/2*W,(1-q.y)/2*H,q.z<1]},
-  cuadro(dt){ahora+=dt;const t=ahora;uT.value=calma?0:t;const f=calma?1:1-Math.exp(-dt*5.5);for(const k in cam)cam[k]+=(S.cam[k]-cam[k])*f;n0+=(S.noche-n0)*(calma?1:1-Math.exp(-dt*4));amb(n0);eqk+=((S.eq?1:0)-eqk)*(calma?1:1-Math.exp(-dt*3.2));
+  cuadro(dt){ahora+=dt;const t=ahora;uT.value=calma?0:t;const f=calma?1:1-Math.exp(-dt*5.5);for(const k in cam)cam[k]+=(S.cam[k]-cam[k])*f;n0+=(S.noche-n0)*(calma?1:1-Math.exp(-dt*4));amb(n0);{const ex=Math.max(0,cam.r-15);E.fog.near+=ex*1.15;E.fog.far+=ex*2}/* la neblina se aleja junto con la cámara: si no, en pantallas angostas tapa la isla */eqk+=((S.eq?1:0)-eqk)*(calma?1:1-Math.exp(-dt*3.2));
    // mar y barcos (en la escena de la música el agua se retira)
    const baja=eqk*7;mar.position.y=-.34-baja;espu.position.y=-.215-baja;arena.position.y=-baja*1.2;arena.visible=mar.visible=eqk<.97;espu.visible=eqk<.5;espu.scale.setScalar(1+.025*Math.sin(t*1.7));espu.material.opacity=(.5+.12*Math.sin(t*1.7+1))*(1-n0*.55);
    bar.forEach((q,i)=>{const m=calma?0:1,a=[.62,.03,3.9,5.3][i]+(i==1?.02*Math.sin(t*.3):t*.012);q.position.set(Math.sin(a)*6.3,-.2+.05*Math.sin(t*1.6*m+i)-baja,Math.cos(a)*6.3);q.rotation.set(.05*Math.sin(t*1.3*m+i),i==1?-.1:a+.3,.05*Math.sin(t*1.7*m+i*2));q.scale.setScalar(i==1?1.3:1);q.visible=eqk<.6&&!(S.lejos&&i<2)});
