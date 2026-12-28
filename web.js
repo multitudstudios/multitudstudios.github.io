@@ -98,7 +98,7 @@ $('play').onclick=async()=>{if(!audio.listo){audio.quiere=true;await audio.abre(
 document.addEventListener('visibilitychange',()=>{if(audio.cx&&document.hidden)audio.cx.suspend()});
 
 /* ---------- gorros ---------- */
-const GO=['birrete','pirata','mexicano','chupalla','navidad','fuego','corona'];let gorro='birrete';
+const GO=['birrete','pirata','mexicano','chupalla','furry','fuego','corona'];let gorro='birrete';
 function pintaGorros(){if(!SV)return;$('gorros').innerHTML=GO.map(g=>`<button data-g="${g}" aria-label="${J.gorros[g][0]}" aria-pressed="${g==gorro}"><svg viewBox="-25 -36 50 46">${SV.rob[g]}</svg></button>`).join('');$('maniqui').innerHTML=`<g class="mq">${SV.rob[gorro]}</g>`;$('maniqui').setAttribute('viewBox','-34 -36 68 66');$('pgorro').textContent=J.gorros[gorro][1]}
 $('gorros').onclick=e=>{const b=e.target.closest('button');if(!b)return;gorro=b.dataset.g;pintaGorros();$$('#gorros button').find(x=>x.dataset.g==gorro).focus({preventScroll:true});if(!calma)$('maniqui').firstChild.animate([{transform:'scale(1.12,.86)'},{transform:'scale(.95,1.08)'},{transform:'none'}],{duration:340,easing:'ease-out'})};
 
