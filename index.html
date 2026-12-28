@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Colonist Academy</title>
-<meta name="description" content="Entrena tu estrategia en juegos de tablero de islas hexagonales, una jugada a la vez. Partidas de 3 a 5 minutos, gratis y sin internet.">
-<meta property="og:title" content="Colonist Academy"><meta property="og:description" content="Entrena tu estrategia, una jugada a la vez."><meta property="og:type" content="website"><meta property="og:url" content="https://multitudstudios.github.io/"><meta property="og:image" content="https://multitudstudios.github.io/m/og.jpg">
+<meta name="description" content="Train your strategy for hexagonal island board games, one move at a time. Free 3 to 5 minute games that work offline.">
+<meta property="og:title" content="Colonist Academy"><meta property="og:description" content="Train your strategy, one move at a time."><meta property="og:type" content="website"><meta property="og:url" content="https://multitudstudios.github.io/"><meta property="og:image" content="https://multitudstudios.github.io/m/og.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3f9fdc">
 <link rel="icon" href="m/icono.png">
 <style>
@@ -36,7 +36,9 @@ main,footer{position:relative;z-index:1}
 .pal span{display:inline-block;opacity:0;transform:translateY(.5em) scale(.86);transition:opacity .22s,transform .38s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*70ms)}.on .pal span,.sin .pal span{opacity:1;transform:none}
 @media(max-width:820px),(max-aspect-ratio:11/10){.pega{align-content:space-between;padding:84px 20px 28px}.txt{gap:12px;max-width:none}h1,h2{font-size:clamp(30px,8.4vw,52px)}.vl,.vl.ab{background:radial-gradient(ellipse 150vw 66vh at 42% 12%,rgb(var(--v)/.95) 0%,rgb(var(--v)/.88) 46%,rgb(var(--v)/.5) 72%,rgb(var(--v)/.15) 90%,rgb(var(--v)/0) 100%)}.solo-g{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head>
+</style><script>/* mientras se elige el idioma no se muestra el texto en español a quien no lo habla */
+if(!/^es/i.test(navigator.language||'')){document.documentElement.classList.add('espera');setTimeout(function(){document.documentElement.classList.remove('espera')},4000)}</script>
+<style>.espera [data-t],.espera nav{visibility:hidden}</style></head>
 <body>
 <canvas id="isla" aria-hidden="true"></canvas>
 <i class="vl ab" data-de="modos" style="--v:23 18 63"></i><i class="vl" data-de="porque" style="--v:52 43 125"></i><i class="vl" data-de="tutorial" style="--v:58 150 212"></i><i class="vl" data-de="ropa" style="--v:74 52 140"></i>

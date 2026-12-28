@@ -10,9 +10,11 @@ const TIENDAS=[['gp','Google Play',''],['as','App Store','']];
 /* ---------- idioma ---------- */
 const base={};$$('[data-t]').forEach(e=>base[e.dataset.t]??=e.textContent.trim());
 let LG='es',J=TX.es;const pide=()=>{try{return localStorage.getItem('ca-idioma')}catch{return null}};
+// primero lo que eligió la persona; si no, el idioma del navegador; si no es ninguno de los cuatro, inglés
+const detecta=()=>{const g=pide();if(TX[g])return g;for(const l of navigator.languages||[navigator.language||'']){const c=l.slice(0,2).toLowerCase();if(TX[c])return c}return'en'};
 const t=k=>(LG=='es'?base[k]:TX[LG].h[k])??base[k];
 function palabras(e){const s=e.textContent;e.textContent='';s.split(' ').forEach((w,i)=>{if(i)e.append(' ');const x=document.createElement('span');x.style.setProperty('--i',i);x.textContent=w;e.append(x)})}
-function idioma(l){LG=TX[l]?l:'es';J=TX[LG];document.documentElement.lang=LG;pintaIdioma();$$('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);if(e.classList.contains('pal'))palabras(e)});
+function idioma(l){LG=TX[l]?l:'es';J=TX[LG];document.documentElement.lang=LG;document.querySelector('meta[name=description]').content=t('p1');pintaIdioma();$$('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);if(e.classList.contains('pal'))palabras(e)});
  $$('[data-img]').forEach(i=>i.src=`m/${LG}-${i.dataset.img}.webp`);$('priv').href='https://multitudstudios.github.io/privacidad.html#'+LG;
  $$('[data-insig]').forEach(c=>c.replaceChildren(...TIENDAS.map(([f,n,u])=>{const a=document.createElement(u?'a':'button'),i=new Image;i.src=`m/${f}.webp`;i.alt=n;a.append(i);if(u)a.href=u;else{a.className='pronto';const s=document.createElement('span');s.textContent=J.pronto;a.append(s);a.onclick=()=>{a.classList.add('ve');clearTimeout(a.t);a.t=setTimeout(()=>a.classList.remove('ve'),1800);if(!calma)s.animate([{transform:'translate(-50%,-50%) scale(1.25) rotate(-4deg)'},{transform:'translate(-50%,-50%) scale(.95) rotate(2deg)'},{transform:'translate(-50%,-50%)'}],{duration:320,easing:'ease-out'})}}return a})));
  pintaModos();pintaGorros();pintaInstr();pintaHisto();botones();if(jug)pintaRes()}
@@ -160,6 +162,6 @@ function paso(ms){const dt=Math.min(.1,(ms-antes)/1000||.016);antes=ms;const y=s
 /* ---------- tráiler ---------- */
 const vi=$('cine').querySelector('video');$('ver').onclick=()=>{vi.src=`m/trailer-${LG}.mp4`;$('cine').showModal();vi.play().catch(()=>{})};$('cerrar').onclick=()=>$('cine').close();$('cine').onclose=()=>vi.pause();$('cine').onclick=e=>e.target==$('cine')&&$('cine').close();
 
-idioma(pide()||'es');mide();requestAnimationFrame(paso);
+idioma(detecta());document.documentElement.classList.remove('espera');mide();requestAnimationFrame(paso);
 addEventListener('resize',()=>{clearTimeout(mide.t);mide.t=setTimeout(mide,120)});document.fonts.ready.then(mide);
 crear($('isla'),{calma,movil:chico()||matchMedia('(pointer:coarse)').matches}).then(x=>{I=x;window.__I=I;mide();const k=KF[0];Object.assign(I.S.cam,{x:0,y:.6,z:0,r:k.r*1.9,al:.09,az:k.az-.5,dx:0,dy:0});if(!calma)I.salta();nueva(true);document.documentElement.classList.add('viva')}).catch(e=>{console.error(e);document.body.classList.add('sin');$('isla').style.background='linear-gradient(#3f9fdc,#b9e6fa 60%,#3fa5d6)';$('marcas').hidden=true});
