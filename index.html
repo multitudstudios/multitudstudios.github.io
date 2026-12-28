@@ -1,6 +1,202 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MULTITUD Studios</title>
-<style>body{margin:0 auto;max-width:680px;padding:32px 16px;font:16px/1.55 system-ui,sans-serif;color:#1f1f1f;background:#fff}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:28px 0 4px}p{margin:6px 0}a{color:#534AB7}</style>
-<h1>MULTITUD Studios</h1>
-<h2>Colonist Academy</h2><p>Entrena tu estrategia en juegos de tablero, en partidas de 3 a 5 minutos.</p>
-<p><a href="privacidad.html">Política de privacidad · Privacy policy · Datenschutz · Política de privacidade</a></p>
-<h2>Contacto</h2><p><a href="mailto:multitudstudio@gmail.com">multitudstudio@gmail.com</a></p></html>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Colonist Academy</title>
+<meta name="description" content="Entrena tu estrategia en juegos de tablero de islas hexagonales, una jugada a la vez. Partidas de 3 a 5 minutos, gratis y sin internet.">
+<meta property="og:title" content="Colonist Academy"><meta property="og:description" content="Entrena tu estrategia, una jugada a la vez."><meta property="og:type" content="website"><meta property="og:url" content="https://multitudstudios.github.io/"><meta property="og:image" content="https://multitudstudios.github.io/m/og.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3f9fdc">
+<link rel="icon" href="m/icono.png">
+<style>
+/* Colores del tráiler: cielo, índigo, fucsia de las piezas y dorado. Títulos en Zalando Sans Expanded y textos en Inter, como la app. */
+@font-face{font-family:"Zalando Sans Expanded";font-weight:700;font-display:swap;src:url(m/zalando-700.woff2)}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(m/inter-400.woff2)}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(m/inter-600.woff2)}
+:root{color-scheme:light;--indigo:#2f2483;--noche:#17123f;--fucsia:#e6107a;--oro:#ffc93d;--cielo:#3f9fdc;--duro:rgba(30,22,92,.45);--lado:max(24px,calc((100vw - 1200px)/2))}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cielo);color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.bt,.gr{font-family:"Zalando Sans Expanded",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+h1,h2,h3,p{margin:0}a{color:inherit}button{font-size:16px;border:0;cursor:pointer;color:inherit;background:none;padding:0}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+h1,h2{font-size:clamp(34px,min(5.1vw,7.8svh),68px);text-shadow:0 .075em 0 var(--duro)}
+.p{font-size:clamp(17px,1.45vw,20px);font-weight:600;max-width:31em;text-wrap:pretty}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:16px;background:var(--fucsia);color:#fff;box-shadow:0 6px 0 #9c0a53;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.boton:disabled{opacity:.45;cursor:default}.boton:active{transform:translateY(5px);box-shadow:0 1px 0 #9c0a53}.boton.b{background:#fff;color:var(--indigo);box-shadow:0 6px 0 #b9b2ee}.boton.b:active{box-shadow:0 1px 0 #b9b2ee}
+#isla{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;display:block}
+main,footer{position:relative;z-index:1}
+.esc{position:relative;height:calc(var(--h)*1svh)}.pega{position:sticky;top:0;height:100svh;padding:88px var(--lado) 40px;display:grid;align-content:center;gap:20px;pointer-events:none;overflow:clip}.pega>*{pointer-events:auto}.pega .txt{pointer-events:none}.txt>*{pointer-events:auto}
+.txt{display:grid;gap:18px;max-width:min(560px,43vw);justify-items:start}
+[hidden]{display:none!important}
+/* velo de color detrás del texto: es redondo, está fijo en la pantalla y web.js lo desvanece con el scroll, así no se ve ningún corte */
+.vl{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 74vw 92vh at 10% 50%,rgb(var(--v)/.93) 0%,rgb(var(--v)/.84) 34%,rgb(var(--v)/.5) 62%,rgb(var(--v)/.16) 84%,rgb(var(--v)/0) 100%)}
+.vl.ab{background:radial-gradient(ellipse 95vw 78vh at 14% 100%,rgb(var(--v)/.93) 0%,rgb(var(--v)/.82) 38%,rgb(var(--v)/.42) 68%,rgb(var(--v)/.12) 88%,rgb(var(--v)/0) 100%)}
+.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* sin gráficos 3D: queda el cielo y se omite lo que necesita la isla */
+.sin #jugada{display:none}
+/* las palabras de los títulos entran de golpe, como en el video */
+.pal span{display:inline-block;opacity:0;transform:translateY(.5em) scale(.86);transition:opacity .22s,transform .38s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*70ms)}.on .pal span,.sin .pal span{opacity:1;transform:none}
+@media(max-width:820px),(max-aspect-ratio:11/10){.pega{align-content:space-between;padding:84px 20px 28px}.txt{gap:12px;max-width:none}h1,h2{font-size:clamp(30px,8.4vw,52px)}.vl,.vl.ab{background:radial-gradient(ellipse 150vw 66vh at 42% 12%,rgb(var(--v)/.95) 0%,rgb(var(--v)/.88) 46%,rgb(var(--v)/.5) 72%,rgb(var(--v)/.15) 90%,rgb(var(--v)/0) 100%)}.solo-g{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<canvas id="isla" aria-hidden="true"></canvas>
+<i class="vl ab" data-de="modos" style="--v:23 18 63"></i><i class="vl" data-de="porque" style="--v:52 43 125"></i><i class="vl" data-de="tutorial" style="--v:58 150 212"></i><i class="vl" data-de="ropa" style="--v:74 52 140"></i>
+
+<style>
+#cab{position:fixed;z-index:5;inset:0 0 auto;height:68px;padding:0 var(--lado);display:flex;align-items:center;gap:26px;}#cab::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(rgba(23,18,63,.5),rgba(23,18,63,0))}#cab.f::before{bottom:0;background:rgba(23,18,63,.86)}
+#cab img{height:42px;display:block;opacity:0;transition:opacity .3s}#cab.f img{opacity:1}
+#cab nav{display:flex;gap:24px;margin-left:auto}#cab nav a{white-space:nowrap;font-weight:600;font-size:16px;text-decoration:none;padding:12px 0}#cab nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+
+@media(max-width:1080px){#cab nav{display:none}#idi{margin-left:auto}}
+#idi{position:relative}#idb{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(23,18,63,.55)}#idb:hover,#idb[aria-expanded=true]{background:#17123f}#idb>svg{width:30px;height:30px;display:block}#idb #idf{position:absolute;right:-3px;top:-3px;width:21px;height:21px;box-shadow:0 0 0 2.5px #17123f}
+.ban{width:26px;height:26px;border-radius:50%;overflow:hidden;display:block;flex:none;box-shadow:0 0 0 2px #fff}.ban svg{width:100%;height:100%;display:block}
+#idm{position:absolute;right:0;top:54px;width:206px;padding:8px;border-radius:20px;background:#fff;color:#1d1658;box-shadow:0 7px 0 rgba(23,18,63,.35),0 16px 40px rgba(16,10,60,.3);display:grid;gap:2px;transform-origin:calc(100% - 40px) 0;animation:abr .2s cubic-bezier(.2,1.3,.4,1)}@keyframes abr{from{opacity:0;transform:scale(.8)}}
+#idm button{display:flex;align-items:center;gap:13px;min-height:48px;padding:0 12px;border-radius:13px;font:600 17px Inter,sans-serif;letter-spacing:0;text-align:left;color:#1d1658}#idm button:hover,#idm button:focus-visible{background:#e7e4fa}#idm button[aria-checked=true]{background:var(--indigo);color:#fff}#idm .ban{width:30px;height:30px;box-shadow:0 0 0 1px rgba(23,18,63,.2)}
+#cab .boton{min-height:44px;padding:0 18px;border-radius:13px;box-shadow:0 4px 0 #9c0a53}
+@media(max-width:820px),(max-aspect-ratio:11/10){#cab{padding:0 16px;gap:10px}#cab nav{display:none}#cab img{height:36px}}
+</style>
+<header id="cab"><a href="#inicio" aria-label="Colonist Academy"><img src="m/logo.svg" alt="" width="113" height="42"></a>
+<nav><a href="#jugada" data-t="n1">Jugar una</a><a href="#modos" data-t="n2">Situaciones</a><a href="#musica" data-t="n3">Música</a><a href="#planes" data-t="n4">Gratis y Deluxe</a></nav>
+<div id="idi"><button id="idb" aria-haspopup="menu" aria-expanded="false" aria-controls="idm"><span class="oc" data-t="idioma">Idioma</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span class="ban" id="idf"></span></button><div id="idm" role="menu" hidden></div></div>
+<a class="boton gr" href="#descarga" data-t="bajar">Descargar</a></header>
+
+<main>
+<style>
+#inicio .logo{width:min(400px,78vw,48svh);height:auto;display:block;margin-bottom:6px}
+.insig{display:flex;gap:14px;flex-wrap:wrap}.insig img{height:56px;width:auto;display:block;border-radius:9px}.insig a{display:block;border-radius:9px}
+.pronto{position:relative;display:block;border-radius:9px}.pronto img{transition:filter .18s}.pronto span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;white-space:nowrap;background:var(--oro);color:#2a1d00;font-size:16px;line-height:1;padding:11px 16px;border-radius:13px;box-shadow:0 4px 0 #c98f00;transition:opacity .15s,transform .25s cubic-bezier(.2,1.5,.4,1);z-index:3}.pronto.ve span,.pronto:focus-visible span{opacity:1;transform:translate(-50%,-50%)}.pronto.ve img,.pronto:focus-visible img{filter:brightness(.45)}@media(hover:hover){.pronto:hover span{opacity:1;transform:translate(-50%,-50%)}.pronto:hover img{filter:brightness(.45)}}
+.ver{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:17px}.ver i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.ver i::after{content:"";border-left:14px solid var(--fucsia);border-block:9px solid transparent;margin-left:4px}
+#inicio .abajo{display:grid;gap:18px;justify-items:start;margin-top:4px}
+.baja{position:absolute;bottom:22px;left:50%;translate:-50%;width:30px;height:48px;border:3px solid #fff;border-radius:99px}.baja::after{content:"";position:absolute;left:9px;top:8px;width:6px;height:10px;border-radius:9px;background:#fff;animation:ba 1.7s infinite}@keyframes ba{60%,100%{transform:translateY(16px);opacity:0}}
+@media(max-width:820px),(max-aspect-ratio:11/10){#inicio .pega{align-content:start}#inicio .logo{width:min(300px,70vw)}#inicio h1{font-size:clamp(28px,7.6vw,44px)}.insig img{height:48px}#inicio .abajo{position:absolute;left:20px;right:20px;bottom:84px;display:grid;gap:14px;justify-items:start}}
+@media(max-height:640px){.baja{display:none}}
+</style>
+<section class="esc" id="inicio" style="--h:140"><div class="pega"><div class="txt">
+<img class="logo" src="m/logo.svg" alt="Colonist Academy" width="460" height="172">
+<h1 data-t="h1" class="pal">Entrena tu estrategia, una jugada a la vez</h1>
+<p class="p" data-t="p1">Mira una situación de partida, elige entre cuatro opciones y entiende al instante cuál era la mejor. En partidas de 3 a 5 minutos.</p>
+<div class="abajo"><div class="insig" data-insig></div><button class="ver gr" id="ver"><i></i><span data-t="ver">Ver el tráiler</span></button></div>
+</div><span class="baja solo-g" aria-hidden="true"></span></div></section>
+
+<style>
+.marca{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;background:#17132e;border:4px solid #fff;font-size:22px;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 rgba(23,18,63,.4);z-index:2;transition:background .2s,color .18s,border-width .18s}.marca.pt{color:transparent;border-width:0}.marca.sel{background:var(--fucsia)}
+.marca:hover{background:var(--fucsia)}.marca.bien{background:#12a150}.marca.mal{background:var(--fucsia)}.marca:disabled{cursor:default}.marca.pulso::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid #fff;animation:pu 1.8s infinite}@keyframes pu{to{transform:scale(1.8);opacity:0}}
+#jugada .txt.chica h2{font-size:clamp(24px,2.9vw,36px)}#marcas{position:absolute!important;inset:0;pointer-events:none!important}.marca{pointer-events:auto}
+#res{background:#fff;color:#1d1658;border-radius:22px;padding:22px 24px;display:grid;gap:14px;width:min(520px,43vw);box-shadow:0 8px 0 rgba(23,18,63,.28)}
+#res h3{font-size:24px}#res .fila{display:grid;grid-template-columns:34px 1fr 34px;gap:10px;align-items:center;font-weight:600}#res .fila b{width:34px;height:34px;border-radius:50%;background:#17132e;color:#fff;display:grid;place-items:center;font-size:15px}#res .fila.m b{background:#12a150}#res .fila.t b{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--fucsia)}
+.bar{display:flex;height:22px;gap:2px}.bar i{display:block;border-radius:5px}.entra .bar{animation:cre .55s cubic-bezier(.2,1,.3,1) backwards;animation-delay:calc(.26s + var(--i)*.11s);transform-origin:0 50%}@keyframes cre{from{transform:scaleX(0)}}.entra .ley,.entra #otra{animation:apa .4s .85s backwards}@keyframes apa{from{opacity:0;transform:translateY(10px)}}.c1{background:#534ab7}.c2{background:#2fa8a0}.c3{background:#f29a2e}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.ley span{display:flex;align-items:center;gap:7px}.ley i{width:14px;height:14px;border-radius:4px}
+@media(max-width:820px),(max-aspect-ratio:11/10){#res{width:min(520px,100%);justify-self:center;padding:16px 18px;gap:9px;border-radius:18px}#res h3{font-size:20px}#res .fila{grid-template-columns:28px 1fr 28px}#res .fila b{width:28px;height:28px;font-size:13px}.bar{height:16px}#res p{font-size:15px;line-height:1.4}#res .boton{min-height:46px}.marca{width:46px;height:46px;margin:-23px}}
+</style>
+<section class="esc" id="jugada" style="--h:220"><div class="pega"><div class="txt">
+<h2 data-t="h2" class="pal">¿Dónde pondrías tu primer poblado?</h2>
+<p class="p" id="pista" data-t="p2">Toca A, B, C o D en la isla. Busca números que salgan seguido y recursos que combinen.</p></div>
+<div id="res" hidden aria-live="polite"></div>
+<div id="marcas"></div></div></section>
+
+<style>
+#modos .pega{align-content:end;padding-bottom:7vh}
+#pmodos{display:grid;position:relative}#pmodos article{grid-area:1/1;display:grid;gap:14px;align-content:end;justify-items:start;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}#pmodos article.on{opacity:1;visibility:visible}
+#pmodos h3{font-size:clamp(46px,10.4vw,148px);line-height:.98;letter-spacing:-.035em;text-shadow:0 .055em 0 rgba(10,6,40,.5);transform:scale(1.35);transform-origin:0 100%}#pmodos .on h3{transform:none;transition:transform .32s cubic-bezier(.2,1.4,.4,1)}
+.et{font-weight:600;font-size:15px;border-radius:99px;padding:6px 14px;background:var(--oro);color:#2a1d00}.et.g{background:#fff;color:var(--indigo)}
+#lmodos{position:absolute;right:var(--lado);top:50%;translate:0 -50%;display:grid;text-align:right;background:rgba(23,18,63,.66);border-radius:18px;padding:12px 20px}#lmodos a{font-weight:600;font-size:16px;text-decoration:none;opacity:.8;padding:6px 0;transition:opacity .2s}#lmodos a[aria-current]{opacity:1;color:var(--oro)}#lmodos a:hover{opacity:1}
+.capa{position:absolute;inset:0;pointer-events:none!important;opacity:0;transition:opacity .25s}.capa.on{opacity:1}.capa .dib{position:absolute;overflow:visible;left:26%;top:9%;width:56%;height:56%}
+#ptit{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:88px 20px;opacity:0;transition:opacity .25s;pointer-events:none!important}#ptit.on{opacity:1}#ptit b{font-size:clamp(170px,34vw,430px);line-height:.8;color:var(--oro);text-shadow:0 .035em 0 rgba(10,6,40,.55)}
+@media(max-width:820px),(max-aspect-ratio:11/10){#modos .pega{align-content:start;padding-top:92px}.capa .dib{left:0;width:100%;top:auto;bottom:6%;height:46%}#pmodos article{align-content:start}#pmodos h3{font-size:clamp(42px,13.4vw,104px);transform-origin:0 0}}
+</style>
+<section class="esc" id="modos" style="--h:860"><div class="pega">
+<div class="capa" id="cdesc"></div><div class="capa" id="ccamb"></div>
+<div id="ptit"><b class="gr">9</b><h2 data-t="h3">situaciones para entrenar</h2></div>
+<div id="pmodos"></div><nav id="lmodos" class="solo-g" aria-labelledby="ptit"></nav></div></section>
+
+<style>
+#porque .pega{grid-template-columns:minmax(0,1fr) 400px;align-items:center;gap:60px}
+.fono{width:min(340px,40svh);aspect-ratio:1/2.03;border-radius:44px;background:#14102f;padding:10px;box-shadow:0 30px 60px rgba(10,6,50,.5),inset 0 0 0 2px #5a4fa8;position:relative;justify-self:center;will-change:transform}.fono>div{position:absolute;inset:10px;border-radius:35px;overflow:hidden;background:#8edcff}.fono img{position:absolute;inset:8px 0 auto;width:100%;height:auto;transition:opacity .18s}
+.dedo{position:absolute;left:72.5%;top:84.5%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(230,16,122,.3);border:4px solid var(--fucsia);opacity:0}
+.tres{display:grid;gap:18px;margin-top:8px}.tres div{display:grid;grid-template-columns:30px 1fr;gap:2px 14px;opacity:.28;transition:opacity .3s}.tres div.on{opacity:1}.tres i{width:30px;height:30px;border-radius:9px;grid-row:span 2}.tres h3{font-size:22px;line-height:30px}.tres p{max-width:28em}
+@media(max-width:820px),(max-aspect-ratio:11/10){#porque .pega{grid-template-columns:1fr;align-content:start;gap:16px}#porque .p{display:none}.fono{width:min(56vw,21svh);border-radius:32px;padding:8px}.fono>div{inset:8px;border-radius:25px}.tres{gap:9px}.tres h3{font-size:18px}.tres p{font-size:14px;line-height:1.3}}
+</style>
+<section class="esc" id="porque" style="--h:320"><div class="pega"><div class="txt">
+<h2 data-t="h4" class="pal">Descubre por qué tu decisión era la mejor</h2><p class="p" data-t="p4">Cada respuesta se explica con tres ideas. Comparas las cuatro opciones y ves de qué está hecho cada puntaje.</p>
+<div class="tres"><div><i class="c1"></i><h3 data-t="f1">Frecuencia</h3><p data-t="f1p">Cada cuánto te dan algo: el 6 y el 8 salen mucho más que el 2 y el 12.</p></div><div><i class="c2"></i><h3 data-t="f2">Variedad</h3><p data-t="f2p">Recursos y números distintos, para no depender de una sola tirada.</p></div><div><i class="c3"></i><h3 data-t="f3">Combo</h3><p data-t="f3p">Dos recursos que trabajan juntos: madera con ladrillo, trigo con mineral.</p></div></div></div>
+<div class="fono" id="fono"><div><img data-img="q" alt=""><img data-img="r" alt="" style="opacity:0"><span class="dedo"></span></div></div></div></section>
+
+<section class="esc" id="tutorial" style="--h:190"><div class="pega"><div class="txt">
+<h2 data-t="h5" class="pal">¿Nunca has jugado?</h2><p class="p" data-t="p5">El tutorial parte desde cero: qué es cada terreno, cómo se reparten las cartas y dónde conviene un poblado. Son 14 páginas cortas y las tocas a tu ritmo.</p></div></div></section>
+
+<style>
+#cubos{width:230px;height:128px;display:block;margin:-14px 0 -8px -12px;flex:none}
+#histo{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;width:min(520px,100%);align-items:end;height:clamp(80px,17svh,150px)}#histo div{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center;font-weight:600;font-size:15px;align-items:end}#histo u{display:block;text-decoration:none;background:#1d1658;border-radius:5px 5px 0 0;min-height:4px;transition:height .35s}#histo .r u{background:#d3202c}#histo .s u{background:var(--oro)}
+.fb{display:flex;gap:14px;flex-wrap:wrap;align-items:center}#dice{min-height:3.4em;line-height:1.75}.cu{display:inline-block;font:700 1.12em/1 "Zalando Sans Expanded",Inter,sans-serif;background:var(--oro);color:#2a1d00;border-radius:12px;padding:.36em .6em;margin:0 .15em;font-variant-numeric:tabular-nums;box-shadow:0 4px 0 #c98f00}
+@media(max-width:820px),(max-aspect-ratio:11/10){#cubos{width:138px;height:82px;margin:-8px auto -6px -8px}#dados .boton{white-space:nowrap}#dados .fb{gap:10px;flex-wrap:nowrap}#dados .boton{padding:0 15px;min-height:48px;font-size:15px}#dice{font-size:15px;line-height:1.7;min-height:3.4em}#histo{height:84px;gap:4px}#histo div{font-size:13px}#dados .pie{display:grid;gap:12px;background:rgba(29,22,88,.82);border-radius:20px;padding:14px 16px}#dados #histo u{background:#fff}#dados #histo .r u{background:#ff6b74}#dados #histo .s u{background:var(--oro)}}
+.pie{display:grid;gap:18px;width:min(520px,43vw)}@media(max-width:820px),(max-aspect-ratio:11/10){.pie{width:min(520px,100%);justify-self:center}}
+</style>
+<section class="esc" id="dados" style="--h:220"><div class="pega"><div class="txt">
+<h2 data-t="h6" class="pal">Los dados reparten las cartas</h2><p class="p" data-t="p6">Tira y mira qué terrenos de la isla pagan. Tira muchas veces y vas a ver por qué algunos números valen más.</p></div>
+<div class="pie"><div class="fb"><canvas id="cubos" aria-hidden="true"></canvas><button class="boton" id="tirar" data-t="tirar">Tirar</button><button class="boton b" id="tirar36" data-t="tirar36">Tirar x36</button></div>
+<p id="dice" class="p" aria-live="polite" data-t="dice0">Todavía no tiras. Cada tirada suma en las barras de abajo.</p><div id="histo" role="img"></div></div></div></section>
+
+<style>
+#musica .pega{align-content:space-between}#musica .txt{max-width:720px}
+.instr{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.instr button{min-height:50px;padding:0 20px;border-radius:99px;background:color-mix(in srgb,var(--c) 26%,#17123f);color:#fff;box-shadow:inset 0 0 0 2px var(--c);transition:background .15s,color .15s}.instr button[aria-pressed=true]{background:var(--c);color:var(--k,#fff)}
+.instr .boton{border-radius:16px;box-shadow:0 6px 0 #9c0a53;background:var(--fucsia)}.instr .boton.b{background:#fff;color:var(--indigo);box-shadow:0 6px 0 #b9b2ee}
+@media(max-width:820px),(max-aspect-ratio:11/10){.instr{gap:9px}.instr button{min-height:44px;padding:0 14px;font-size:14px}}
+</style>
+<section class="esc" id="musica" style="--h:230"><div class="pega"><div class="txt">
+<h2 data-t="h7" class="pal">La música juega contigo</h2><p class="p" data-t="p7">Mientras piensas suenan pocos instrumentos; cuando respondes, entra el resto. Con tres aciertos seguidos suena un cañonazo al compás. Aquí la diriges tú.</p></div>
+<div class="instr" id="instr"><button class="boton" id="play" data-t="play">Escuchar</button></div></div></section>
+
+<style>
+#ropa .pega{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}#maniqui{width:100%;height:min(62svh,560px);overflow:visible;justify-self:center}
+.gorros{display:flex;gap:10px}.gorros button{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:background .15s}.gorros button:hover{background:rgba(255,255,255,.28)}.gorros button[aria-pressed=true]{background:#fff}.gorros svg{width:58px;height:58px;border-radius:12px}
+.logros{display:grid;grid-template-columns:repeat(3,auto);gap:10px 32px;line-height:1.3}.logros div{display:grid}.logros b{font-size:clamp(34px,4vw,52px);color:var(--oro);line-height:1}.logros span{font-weight:600}
+@media(max-width:820px),(max-aspect-ratio:11/10){#ropa .pega{grid-template-columns:1fr;align-content:space-between;gap:8px}#maniqui{height:27svh}.gorros{gap:6px;width:100%}.gorros button{width:44px;height:44px;border-radius:12px}.gorros svg{width:38px;height:38px}.logros{display:grid;grid-template-columns:.6fr 1fr 1fr;gap:12px;width:100%}.logros b{font-size:28px}.logros span{font-size:14px;line-height:1.25}}
+</style>
+<section class="esc" id="ropa" style="--h:180"><div class="pega"><div class="txt">
+<h2 data-t="h8" class="pal">Vuelve cada día y viste al ladrón</h2><p class="p" id="pgorro" aria-live="polite"></p><div class="gorros" id="gorros"></div>
+<div class="logros"><div><b class="gr">30</b><span data-t="l1">niveles</span></div><div><b class="gr">1</b><span data-t="l2">reto nuevo al día</span></div><div><b class="gr">7</b><span data-t="l3">aciertos para ganar</span></div></div></div>
+<svg id="maniqui" viewBox="-60 -62 120 116" aria-hidden="true"></svg></div></section>
+
+<style>
+.costa{display:block;width:100%;position:relative;z-index:2;pointer-events:none}
+#planes{background:rgb(255 255 255/.985);color:#1d1658;padding:70px var(--lado) 90px;display:grid;gap:56px}#planes h2{text-shadow:none;color:var(--indigo)}
+.dos{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}.plan{padding:34px;border-radius:28px;display:grid;gap:18px;align-content:start}.plan h3{font-size:34px}.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}.plan li{padding-left:36px;position:relative}.plan li::before{content:"";position:absolute;left:0;top:.05em;width:23px;height:26px;background:var(--x);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.gratis{background:#dff3fc;--x:#3f9fdc}.dlx{background:var(--indigo);color:#fff;--x:var(--oro)}.precio{font-size:21px;color:var(--oro)}.gratis .precio{color:#1b6fa6}
+.preg{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:40px}.preg details{border-bottom:2px solid #dcd8f5}.preg summary{font:700 19px/1.3 "Zalando Sans Expanded",Inter,sans-serif;letter-spacing:-.01em;padding:20px 40px 20px 0;cursor:pointer;list-style:none;position:relative}.preg summary::-webkit-details-marker{display:none}.preg summary::after{content:"";position:absolute;right:6px;top:26px;width:11px;height:11px;border:solid var(--fucsia);border-width:0 4px 4px 0;rotate:45deg;transition:rotate .2s}.preg [open] summary::after{rotate:225deg;top:32px}.preg details p{padding:0 40px 22px 0;max-width:62ch}
+@media(max-width:820px),(max-aspect-ratio:11/10){.dos,.preg{grid-template-columns:1fr}.plan{padding:26px 22px}#planes{padding-block:48px 64px;gap:44px}}
+</style>
+<svg class="costa" id="costa1" aria-hidden="true"></svg>
+<section id="planes"><h2 data-t="h9">Gratis para jugar, Deluxe si quieres todo</h2>
+<div class="dos"><div class="plan gratis"><h3 data-t="g0">Gratis</h3><p class="gr precio" data-t="g1">Con anuncios</p><ul><li data-t="g2">Poblados, ladrón y caminos</li><li data-t="g3">Puertos, al ganar 10 rondas</li><li data-t="g4">Tutorial completo y reto del día</li><li data-t="g5">Práctica sin perder vidas, 3 intentos al día de cada tipo</li></ul></div>
+<div class="plan dlx"><h3>Deluxe</h3><p class="gr precio" data-t="d1">US$4,99, un solo pago</p><ul><li data-t="d2">Sin anuncios</li><li data-t="d3">Las nueve situaciones abiertas desde el principio</li><li data-t="d4">Práctica sin límite diario</li><li data-t="d5">Modo noche, 170 doblones y una corona para el ladrón</li></ul><p data-t="d6">El precio puede cambiar según tu país. No es una suscripción.</p></div></div>
+<div class="preg"><h2 data-t="h10">Preguntas</h2><div>
+<details open><summary data-t="q1">¿Necesito internet?</summary><p data-t="a1">No. El juego funciona sin conexión.</p></details>
+<details><summary data-t="q2">¿Tengo que crear una cuenta?</summary><p data-t="a2">No. Tu progreso queda guardado en tu teléfono.</p></details>
+<details><summary data-t="q3">¿Es una partida completa contra otros?</summary><p data-t="a3">No. Es un entrenamiento: te mostramos momentos clave de una partida y decides qué hacer. Lo que aprendes sirve para cuando juegues con tus amigos.</p></details>
+<details><summary data-t="q4">¿Cómo se gana una ronda?</summary><p data-t="a4">Con 7 respuestas buenas antes de quedarte sin vidas. Si prefieres probar tranquilo, en el modo práctica no se pierden.</p></details>
+<details><summary data-t="q5">¿En qué idiomas está?</summary><p data-t="a5">Español, inglés, alemán y portugués.</p></details></div></div></section>
+<svg class="costa" id="costa2" aria-hidden="true" style="transform:scaleY(-1)"></svg>
+
+<style>
+#descarga .pega{justify-items:center;text-align:center;align-content:space-between;padding-bottom:44px}#descarga .arr,#descarga .aba{display:grid;gap:14px;justify-items:center}#descarga .logo{width:min(440px,70vw,46svh);height:auto;display:block}#descarga .aba{gap:20px}#descarga .insig{justify-content:center}#descarga .insig img{height:64px}#descarga .lema{font-weight:600;font-size:clamp(20px,2.2vw,28px);color:#1d1658}
+@media(max-width:820px),(max-aspect-ratio:11/10){#descarga .insig img{height:50px}#descarga .pega{padding-bottom:56px}}
+</style>
+<section class="esc" id="descarga" style="--h:170"><div class="pega"><div class="arr"><img class="logo" src="m/logo.svg" alt="Colonist Academy" width="520" height="194"><p class="lema" data-t="lema">entrena tu estrategia</p></div>
+<div class="aba"><h2 data-t="h11" class="pal">Descárgalo gratis</h2><div class="insig" data-insig></div></div></div></section>
+<style>
+/* pantallas bajas: teléfonos chicos y teléfonos acostados */
+@media(max-height:700px) and (max-aspect-ratio:11/10){#res .ley,#res p,#dados .txt .p{display:none}#jugada .chica{height:0;overflow:hidden;opacity:0}}
+@media(max-height:520px) and (min-aspect-ratio:11/10){.pega{padding-top:78px;padding-bottom:12px;gap:10px}.txt{gap:9px}.p{font-size:15px;line-height:1.4}#res .ley,#res p,#dados .txt .p,.logros,.tres p,#porque .p,.baja,#inicio .logo,#inicio .p,#descarga .logo{display:none}#jugada .chica{height:0;overflow:hidden;opacity:0}h1,h2,#inicio h1{font-size:27px}#inicio .insig{flex-wrap:nowrap}#inicio .insig img{height:42px}#dados .fb{flex-wrap:nowrap;gap:10px}#dados .boton{padding:0 14px;min-height:44px;font-size:14px;white-space:nowrap}#res{padding:12px 16px;gap:7px;border-radius:18px}#res h3{font-size:18px}#res .boton{min-height:42px}#res .fila b{width:26px;height:26px;font-size:12px}.bar{height:14px}#histo{height:52px}.pie{gap:4px}#dice{font-size:14px;min-height:2.6em;line-height:1.5}#cubos{width:112px;height:64px;margin:-4px 0}.tres{gap:6px;margin:0}#porque .pega{grid-template-columns:minmax(0,1fr) 40svh}.fono{border-radius:26px;padding:6px}.fono>div{inset:6px;border-radius:21px}.gorros button{width:44px;height:44px}.gorros svg{width:38px;height:38px}#descarga .lema{display:none}#descarga .aba{gap:10px}#descarga .insig img{height:46px}#lmodos a{padding:1px 0;font-size:14px}#lmodos{padding:8px 14px;top:58%}}
+</style>
+</main>
+
+<style>
+/* casi opaco a propósito: con un fondo del todo opaco, Chrome a veces deja sin pintar una franja del 3D */
+footer{background:rgb(23 18 63/.985);color:#d9d5f6;padding:52px var(--lado) 44px;font-size:15px}footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}footer h3{font:600 15px/1.4 Inter,sans-serif;letter-spacing:0;color:#fff;margin-bottom:8px}footer ul{list-style:none;margin:0;padding:0;display:grid}footer ul a{display:inline-block;padding:8px 0}footer p{max-width:62ch}footer .fin{margin-top:34px;padding-top:20px;border-top:1px solid #3b3380;display:flex;flex-wrap:wrap;gap:6px 26px}
+@media(max-width:820px),(max-aspect-ratio:11/10){footer .cols{grid-template-columns:1fr}}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}dialog::backdrop{background:rgba(15,10,50,.88)}dialog video{display:block;height:min(88svh,calc(94vw*16/9));border-radius:24px;background:#17123f}dialog button{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(23,18,63,.75);color:#fff;font-size:20px;z-index:2}
+</style>
+<footer><div class="cols"><div><h3>Colonist Academy</h3><p data-t="pie1">Colonist Academy es un juego independiente. No está afiliado a ningún otro juego de mesa o digital ni cuenta con su respaldo.</p></div>
+<div><h3 data-t="pie2">Legal</h3><ul><li><a href="https://multitudstudios.github.io/privacidad.html" id="priv" data-t="pie3">Política de privacidad</a></li></ul></div>
+<div><h3 data-t="pie4">Contacto</h3><ul><li><a href="mailto:multitudstudio@gmail.com">multitudstudio@gmail.com</a></li></ul></div></div>
+<div class="fin"><span>© 2026 MULTITUD Studios</span><span data-t="pie5">Desde los 13 años</span><span data-t="pie6">Google Play es una marca de Google LLC. App Store es una marca de Apple Inc.</span></div></footer>
+<dialog id="cine"><button aria-label="Cerrar" id="cerrar">✕</button><video controls playsinline preload="none" poster="m/trailer.webp"></video></dialog>
+<script type="module" src="web.js"></script>
+</body></html>
