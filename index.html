@@ -10,6 +10,8 @@
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(m/inter-400.woff2)}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(m/inter-600.woff2)}
 :root{color-scheme:light;--indigo:#2f2483;--noche:#17123f;--fucsia:#e6107a;--oro:#ffc93d;--cielo:#3f9fdc;--duro:rgba(30,22,92,.45);--lado:max(24px,calc((100vw - 1200px)/2))}
+/* barra de desplazamiento: morado sobre índigo oscuro */
+html{scrollbar-color:#6a5bd6 #17123f}@supports not (scrollbar-color:auto){::-webkit-scrollbar{width:14px}::-webkit-scrollbar-track{background:#17123f}::-webkit-scrollbar-thumb{background:#6a5bd6;border-radius:99px;border:3px solid #17123f}::-webkit-scrollbar-thumb:hover{background:#8577ea}}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cielo);color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,button,.bt,.gr{font-family:"Zalando Sans Expanded",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
